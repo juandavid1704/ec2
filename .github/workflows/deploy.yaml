@@ -4,13 +4,10 @@ on:
   workflow_dispatch:
 
 jobs:
-
   deploy:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -19,10 +16,12 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
           aws-region: us-east-1
 
       - name: Deploy CloudFormation Stack
         run: |
           aws cloudformation deploy \
-          --template-file templates/ec2.yaml \
-          --stack-name ec2-stack-clase
+            --template-file templates/ec2.yaml \
+            --stack-name ec2-stack \
+            --no-fail-on-empty-changeset
