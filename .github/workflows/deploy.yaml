@@ -23,5 +23,5 @@ jobs:
         run: |
           aws cloudformation deploy \
             --template-file templates/ec2.yaml \
-            --stack-name ec2-stack \
+            --stack-name ec2-stack-clase \
             --no-fail-on-empty-changeset
